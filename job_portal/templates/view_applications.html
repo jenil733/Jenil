@@ -1,0 +1,37 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Applications</h2>
+<table class="table table-striped">
+<thead>
+<tr><th>Applicant Name</th><th>Email</th><th>Resume</th><th>Status</th><th>Action</th></tr>
+</thead>
+<tbody>
+{% for app in applications %}
+<tr>
+  <td>{{ app[1] }}</td>
+  <td>{{ app[2] }}</td>
+  <td><a href="{{ url_for('static', filename='uploads/' ~ app[3]) }}" target="_blank">Download</a></td>
+  <td>
+    {% if app[4] == 'pending' %}
+      <span class="badge bg-warning text-dark">{{ app[4] }}</span>
+    {% elif app[4] == 'accepted' %}
+      <span class="badge bg-success">{{ app[4] }}</span>
+    {% else %}
+      <span class="badge bg-danger">{{ app[4] }}</span>
+    {% endif %}
+  </td>
+  <td>
+    {% if app[4] != 'accepted' %}
+    <a href="{{ url_for('update_application', app_id=app[0], status='accepted') }}" class="btn btn-success btn-sm">Accept</a>
+    {% endif %}
+    {% if app[4] != 'rejected' %}
+    <a href="{{ url_for('update_application', app_id=app[0], status='rejected') }}" class="btn btn-danger btn-sm">Reject</a>
+    {% endif %}
+  </td>
+</tr>
+{% else %}
+<tr><td colspan="5">No applications yet.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}
